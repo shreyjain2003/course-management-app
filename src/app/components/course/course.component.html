@@ -1,0 +1,46 @@
+<div class="container">
+
+  <h1>📚 Course Dashboard</h1>
+
+  <!-- Form Card -->
+  <div class="form-card">
+    <h3>{{ isEditMode ? 'Update Course' : 'Add New Course' }}</h3>
+
+    <input [(ngModel)]="newCourse.title" placeholder="Course Title" />
+    <input [(ngModel)]="newCourse.instructor" placeholder="Instructor" />
+    <input [(ngModel)]="newCourse.duration" type="number" placeholder="Duration (hrs)" />
+
+    <button (click)="addOrUpdateCourse()">
+      {{ isEditMode ? 'Update Course' : 'Add Course' }}
+    </button>
+  </div>
+
+  <!-- Table Card -->
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Instructor</th>
+          <th>Duration</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let course of courses">
+          <td>{{ course.id }}</td>
+          <td>{{ course.title }}</td>
+          <td>{{ course.instructor }}</td>
+          <td>{{ course.duration }} hrs</td>
+          <td>
+            <button class="edit" (click)="editCourse(course)">Edit</button>
+            <button class="delete" (click)="deleteCourse(course.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
